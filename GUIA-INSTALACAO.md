@@ -1,7 +1,7 @@
 # Guia de instalação do Crivo Notarial Desktop no cartório
 
 Para o escrevente e o Titular da serventia. Versão de referência: **Crivo
-Notarial Desktop 0.1.66** (canal `desktop`). Tudo o que está aqui descreve o que
+Notarial Desktop 0.1.67** (canal `desktop`). Tudo o que está aqui descreve o que
 o aplicativo faz hoje — telas, mensagens e limites vêm do próprio produto
 (ADR-0070/0071/0072 e `docs/desktop/gateway-local.md`).
 
@@ -67,7 +67,7 @@ versão 0.1.18); o download cai na pasta Downloads.
 
 **Ou pelo caminho direto** — abra este endereço no navegador e o download do
 instalador da versão mais recente começa sozinho (o arquivo
-`CrivoDesktop-windows-x64-setup.exe`, cerca de 74 MB, vai para a pasta
+`CrivoDesktop-windows-x64-setup.exe`, cerca de 170 MB, vai para a pasta
 Downloads):
 
 **https://github.com/diogohmendesr-create/crivo-desktop-releases/releases/latest/download/CrivoDesktop-windows-x64-setup.exe**
