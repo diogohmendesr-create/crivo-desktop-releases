@@ -1,7 +1,7 @@
 # Guia de instalação do Crivo Notarial Desktop no cartório
 
 Para o escrevente e o Titular da serventia. Versão de referência: **Crivo
-Notarial Desktop 0.1.69** (canal `desktop`). Tudo o que está aqui descreve o que
+Notarial Desktop 0.1.70** (canal `desktop`). Tudo o que está aqui descreve o que
 o aplicativo faz hoje — telas, mensagens e limites vêm do próprio produto
 (ADR-0070/0071/0072 e `docs/desktop/gateway-local.md`).
 
@@ -236,7 +236,11 @@ de 3 passos — **Escolher → Validar → Executar**:
 Os dados que estavam no computador **não são apagados**: ficam guardados em
 `%LOCALAPPDATA%/CrivoDesktop/pgdata.pre-restore-<data-hora>` e
 `storage.pre-restore-<data-hora>` por segurança (podem ser removidos depois,
-quando tiver certeza de que a restauração está certa). Num computador
+quando tiver certeza de que a restauração está certa). O que uma restauração
+interrompida ou que falhou deixou pela metade também fica, com o nome
+`.restauracao-incompleta-<data-hora>`. São cópias completas dos dados do
+cartório, **sem senha**, e não saem sozinhas: guarde-as só o tempo da
+conferência. Num computador
 recém-instalado é preciso **fazer login com internet uma vez** antes de
 restaurar.
 
@@ -675,7 +679,9 @@ não instala nada; a instalação continua pedindo confirmação na abertura.
 | "Um arquivo do Crivo Notarial Desktop está faltando ou foi bloqueado neste computador" — ou, até a versão 0.1.53, "O serviço local encerrou inesperadamente (código 2)" já na primeira abertura | Falta uma biblioteca do banco local: o antivírus removeu ou bloqueou um arquivo do programa, ou (até a 0.1.53) o computador não tinha o Microsoft Visual C++ Redistributable, que o instalador passou a trazer junto a partir da 0.1.54 | **Baixe a versão mais recente e instale por cima**, sem desinstalar e sem apagar `%LOCALAPPDATA%/CrivoDesktop`. Se o antivírus bloquear de novo, a TI adiciona exceção para a pasta do programa. |
 | "A porta 54321 está em uso por outro programa" | Outro Crivo Desktop aberto (outro usuário Windows) ou programa técnico na porta | Feche o outro programa; "Tentar novamente". |
 | O app foi fechado à força / o computador desligou no meio | — | Basta abrir de novo: o app substitui sozinho o serviço que ficou para trás. |
-| "O serviço local encerrou inesperadamente" logo depois de uma **restauração de backup interrompida** (app fechado ou computador desligado no meio) | O app se recusa a criar um banco novo por cima dos seus dados: eles estão na pasta `%LOCALAPPDATA%/CrivoDesktop/pgdata.pre-restore-<data>` | Chame o suporte. A recuperação é renomear essa pasta de volta para `pgdata` (e `storage.pre-restore-<data>` para `storage`, se existir) e abrir o app — nada foi perdido. |
+| Aviso "A restauração do backup foi interrompida" no topo da tela | O app foi fechado ou o computador desligou no meio de uma restauração. O Crivo voltou sozinho aos dados que estavam no computador antes dela (num computador novo, ele fica vazio) | O arquivo do backup não mudou. Comece a restauração de novo e deixe o app aberto até "Restauração concluída". |
+| "Uma restauração de backup foi interrompida, e o Crivo não conseguiu voltar sozinho aos dados de antes dela." na abertura (até a versão 0.1.69, "O serviço local encerrou inesperadamente") | Um programa (em geral o antivírus) ou um processo do próprio Crivo que ficou travado segura a pasta dos dados, ou algo nela foi mexido à mão. O app para em vez de abrir um banco vazio; nada foi apagado | "Tentar novamente". Se continuar, reinicie o computador, que costuma resolver, e abra o app de novo. Se ainda aparecer, **não reinstale e não apague nada** em `%LOCALAPPDATA%/CrivoDesktop`: chame o suporte. Os dados estão em `pgdata.pre-restore-<data>` (e `storage.pre-restore-<data>`). |
+| "O banco de dados do Crivo não está no lugar neste computador, e o Crivo parou para não abrir um banco vazio." na abertura | A pasta `pgdata` sumiu ou está incompleta (antivírus, limpeza de disco, pasta movida à mão), e há ao lado uma cópia de antes de uma restauração. Essa cópia pode ser antiga | "Tentar novamente". Se continuar, **não reinstale, não apague e não renomeie nada** em `%LOCALAPPDATA%/CrivoDesktop`: chame o suporte. A TI confere a quarentena do antivírus. |
 | "Este Crivo Desktop está vinculado a outra serventia." ao entrar | Este computador já foi usado por uma conta de OUTRO cartório: o Desktop guarda os dados de um cartório só e recusa contas de outros | Entre com uma conta do cartório vinculado. Se o computador mudou de cartório de verdade, chame o suporte — a desvinculação apaga `%LOCALAPPDATA%/CrivoDesktop/org-binding.json` (e o banco local, que é do cartório anterior). |
 | "chrome.exe não encontrado — instale o Google Chrome no computador" | Chrome ausente (a partir da versão 0.1.11 o Desktop encontra o Chrome instalado por máquina em `Program Files` E o instalado só para o usuário, em `%LOCALAPPDATA%`) | Instale o Google Chrome; qualquer uma das duas formas de instalação serve. |
 | A janela do Google Chrome **aparece na tela** durante a emissão | O app oculta essa janela, mas só quando o computador deixa: antivírus ou política da rede bloqueando o PowerShell impedem, e o app então abre a janela como sempre abriu — a emissão não é afetada | Não feche nem mexa na janela. Se quiser a janela oculta, a TI libera o `powershell.exe` para o Crivo; o app confere de novo sozinho em até 7 dias (o suporte pode antecipar). |
